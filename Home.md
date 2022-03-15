@@ -14,13 +14,14 @@
 * 配置外置，动态、集中的配置管理。
 * 提供熔断、隔离、限流、负载均衡等微服务治理能力。
 
-在技术上，这些微服务开发框架都可以基于Spring、Spring Boot运行。共同的技术底座使得可以采用比较简单的方式，将一个微服务开发框架转换为另外一个微服务开发框架。当业务逻辑对微服务开发框架特有功能依赖很重的时候，改造后也会面对一些常见的问题。本文的主要目的主要是描述如何使用migrator工具，将一个微服务开发框架改造为另外一个微服务开发框架，也介绍了改造后常见的问题及其解决思路。
+在技术上，这些微服务开发框架都可以基于Spring、Spring Boot运行。共同的技术底座使得可以采用比较简单的方式，将一个微服务开发框架转换为另外一个微服务开发框架。当业务逻辑对微服务开发框架特有功能依赖很重的时候，改造后也会面对一些常见的问题。本文的主要目的是描述如何使用migrator工具，将一个微服务开发框架改造为另外一个微服务开发框架，也介绍了改造后常见的问题及其解决思路。
 
 本文的内容主要参考了如下文献：
 
 * [HSF迁移Spring Cloud方案分析和最佳实践](https://bbs.huaweicloud.com/blogs/298218)
 * [应用系统迁移华为云评估](https://bbs.huaweicloud.com/blogs/100797) 
 * [多云架构落地设计和实施方案](https://bbs.huaweicloud.com/blogs/126937)
+* [HSF Dubbo RPC改造为Spring Cloud序列化问题](https://github.com/huaweicloud/spring-cloud-huawei/wiki/HSF-Dubbo-RPC%E6%94%B9%E9%80%A0%E4%B8%BASpring-Cloud%E5%BA%8F%E5%88%97%E5%8C%96%E9%97%AE%E9%A2%98)
 
 # HSF 迁移 Spring Cloud
 将 HSF 迁移 Spring Cloud， 主要需要解决如下几个问题：
