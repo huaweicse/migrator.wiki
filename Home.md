@@ -31,6 +31,8 @@
 * ÐÞ¸ÄÒÀÀµ¹ØÏµºÍÅäÖÃÎÄ¼þ£»
 * ÆäËû³£¼ûÎÊÌâÐÞ¸Ä£¬°üÀ¨Æô¶¯ÀàÐÞ¸Ä¡¢½â¾öÈý·½Èí¼þ³åÍ»µÈ¡£
 
+ÏêÏ¸¿ÉÒÔ²Î¿¼[HSFÇ¨ÒÆSpring Cloud·½°¸·ÖÎöºÍ×î¼ÑÊµ¼ù](https://bbs.huaweicloud.com/blogs/298218)¡£
+
 ## Ê¹ÓÃ migrator Íê³ÉÒ»¼üÊ½¸ÄÔì
 ¶ÔÓÚ¶àÊýÏîÄ¿£¬¿ÉÒÔÍ¨¹ýmigratorÒ»¼üÊ½Íê³É¸ÄÔì¡£ÔÚºóÃæµÄÕÂ½ÚÖÐ£¬»áÏêÏ¸ÃèÊömigratorÊÇÈçºÎ×öµÄ£¬¼´Ê¹¶ÔÓÚÒ»Ð©ÌØÊâµÄÇé¿ö£¬Ò²¿ÉÒÔÍ¨¹ý¸ømigratorÀ©³ä¹¦ÄÜ£¬¿ìËÙÂú×ãÒ»¼üÊ½¸ÄÔìµÄÒªÇó¡£Ê¹ÓÃmigratorÍê³É¸ÄÔì£¬ÐèÒªÔËÐÐÈçÏÂÃüÁî£º
 
@@ -51,6 +53,18 @@ ModifyHSFProviderActionµÄÖ÷Òª¹¦ÄÜÊÇÉ¨ÃèÄ¿Â¼ÏÂÃæµÄËùÓÐJAVAÎÄ¼þ£¬Ê¶±ðÎÄ¼þÊÇ·ñ°üº¬@
 * ModifyHSFConsumerAction
 
 ModifyHSFConsumerActionµÄÖ÷Òª¹¦ÄÜÊÇÉ¨ÃèÄ¿Â¼ÏÂÃæµÄËùÓÐJAVAÎÄ¼þ£¬Ê¶±ðÎÄ¼þÊÇ·ñ°üº¬ @HSFConsumer ±êÇ©£¬Èç¹û´æÔÚ£¬½«ÆäÌæ»»Îª @FeignClient¡£
+
+* ModifyHSFInterface2RestAction
+
+ModifyHSFInterface2RestActionµÄÖ÷Òª¹¦ÄÜÊÇÉ¨ÃèÄ¿Â¼ÏÂÃæµÄËùÓÐJAVAÎÄ¼þ£¬Ê×ÏÈÉ¨Ãè³ö°üº¬ @HSFProvider ±êÇ©µÄÎÄ¼þ£¬²¢´ÓÖÐ½âÎö³öÐèÒª´¦ÀíµÄ JAVA interfaceÎÄ¼þ£¬È»ºó½« interface ÎÄ¼þÐÞ¸ÄÎª REST ·ç¸ñ¡£
+
+* ModifyHSFAddBootstrapYamlAction
+
+ModifyHSFAddBootstrapYamlActionµÄÖ÷Òª¹¦ÄÜÊÇÔÚÏîÄ¿µÄ src/main/resources Ä¿Â¼ÏÂÌí¼Ó bootstrap.yml ÎÄ¼þ¡£ »áÔÚ¸ùÄ¿Â¼£¬ÒÔ¼°¸ùÄ¿Â¼µÄµÚÒ»¼¶×ÓÄ¿Â¼²éÕÒ src/main/resources Ä¿Â¼¡£
+
+* ModifyHSFMainClassAction
+
+ModifyHSFMainClassActionµÄÖ÷Òª¹¦ÄÜÊÇÉ¨ÃèÄ¿Â¼ÏÂÃæµÄËùÓÐJAVAÎÄ¼þ£¬Ê¶±ðÎÄ¼þÊÇ·ñ°üº¬mainº¯Êý£¬²¢½«Ïà¹Ø pandora Âß¼­¸ÄÎª Spring Boot¡£
 
 # HSF Ç¨ÒÆ Spring Cluod ³£¼ûÎÊÌâ
 
@@ -115,6 +129,14 @@ HSFÓÉÓÚºÜ¾ÃÃ»ÓÐ¸üÐÂ£¬ÒÀÀµÁËºÜ¶àÀÏµÄÈý·½¼þ£¬Èç¹ûÊ¹ÓÃ±È½ÏÐÂµÄSpring Cloud°æ±¾£¬»á¸
 
 
 # Dubbo Ç¨ÒÆ Spring Cloud
+½« Dubbo Ç¨ÒÆ Spring Cloud£¬ Ö÷ÒªÐèÒª½â¾öÈçÏÂ¼¸¸öÎÊÌâ£º
+
+* ½« RPC ½Ó¿Ú¶¨ÒåÐÞ¸ÄÎª REST ½Ó¿Ú¶¨Òå£»
+* ½« RPC ½Ó¿Úµ÷ÓÃÐÞ¸ÄÎª Feign ½Ó¿Úµ÷ÓÃ£»
+* ÐÞ¸ÄÒÀÀµ¹ØÏµºÍÅäÖÃÎÄ¼þ£»
+* ÆäËû³£¼ûÎÊÌâÐÞ¸Ä£¬°üÀ¨Æô¶¯ÀàÐÞ¸Ä¡¢½â¾öÈý·½Èí¼þ³åÍ»µÈ¡£
+
+DubboÇ¨ÒÆSpring CloudºÍHSFÇ¨ÒÆSpring Cloud·Ç³£ÀàËÆ£¬ ÏêÏ¸¿ÉÒÔ²Î¿¼[HSFÇ¨ÒÆSpring Cloud·½°¸·ÖÎöºÍ×î¼ÑÊµ¼ù](https://bbs.huaweicloud.com/blogs/298218)¡£
 
 # Dubbo Ç¨ÒÆ Spring Cloud ³£¼ûÎÊÌâ
 
@@ -122,5 +144,5 @@ HSFÓÉÓÚºÜ¾ÃÃ»ÓÐ¸üÐÂ£¬ÒÀÀµÁËºÜ¶àÀÏµÄÈý·½¼þ£¬Èç¹ûÊ¹ÓÃ±È½ÏÐÂµÄSpring Cloud°æ±¾£¬»á¸
 
 Èç¹ûÄãÐèÒªÊ¹ÓÃmigrator£¬²¢ÇÒÓÐÐ©ÌØÊâµÄ¿ª·¢³¡¾°ÐèÒª²¹³ä¹¦ÄÜ£¬»¶Ó­¸ømigratorÌá½»´úÂë¡£Äã¿ÉÒÔÍ¨¹ý±ê×¼µÄ´´½¨PRµÄÁ÷³ÌÌá½»¸Ä¶¯£¬¾­¹ýÏîÄ¿ÉóºËºó¿ÉÒÔºÏÈëÏîÄ¿¡£ÎªÁË±£Ö¤¹¤¾ßµÄÖÊÁ¿£¬ÔÚÌá½»¹¦ÄÜµÄÊ±ºò£¬ÇëÒ»²¢Ìá½»Ç¡µ±µÄ²âÊÔ´úÂë¡£
 
-¶ÔÓÚ±¾wikiµÄ´íÂ©£¬Ò²¿ÉÒÔÍ¨¹ýmigrator issues½øÐÐÎÊÌâ·´À¡¡£¶ÔÓÚÏîÄ¿µÄ¹¦ÄÜ¹æ»®ºÍ½¨Òé£¬Ò²¿ÉÒÔÍ¨¹ýmigrator issues½øÐÐ·´À¡¡£
+¶ÔÓÚ±¾wikiµÄ´íÂ©£¬»òÕß°ïÖú²¹³ä³£¼ûÎÊÌâ£¬¿ÉÒÔÍ¨¹ýmigrator issues½øÐÐÎÊÌâ·´À¡¡£¶ÔÓÚÏîÄ¿µÄ¹¦ÄÜ¹æ»®ºÍ½¨Òé£¬Ò²¿ÉÒÔÍ¨¹ýmigrator issues½øÐÐ·´À¡¡£
 
