@@ -34,13 +34,31 @@
 ÏêÏ¸¿ÉÒÔ²Î¿¼[HSFÇ¨ÒÆSpring Cloud·½°¸·ÖÎöºÍ×î¼ÑÊµ¼ù](https://bbs.huaweicloud.com/blogs/298218)¡£
 
 ## Ê¹ÓÃ migrator Íê³ÉÒ»¼üÊ½¸ÄÔì
-¶ÔÓÚ¶àÊıÏîÄ¿£¬¿ÉÒÔÍ¨¹ımigratorÒ»¼üÊ½Íê³É¸ÄÔì¡£ÔÚºóÃæµÄÕÂ½ÚÖĞ£¬»áÏêÏ¸ÃèÊömigratorÊÇÈçºÎ×öµÄ£¬¼´Ê¹¶ÔÓÚÒ»Ğ©ÌØÊâµÄÇé¿ö£¬Ò²¿ÉÒÔÍ¨¹ı¸ømigratorÀ©³ä¹¦ÄÜ£¬¿ìËÙÂú×ãÒ»¼üÊ½¸ÄÔìµÄÒªÇó¡£Ê¹ÓÃmigratorÍê³É¸ÄÔì£¬ĞèÒªÔËĞĞÈçÏÂÃüÁî£º
+¶ÔÓÚ¶àÊıÏîÄ¿£¬¿ÉÒÔÍ¨¹ımigratorÒ»¼üÊ½Íê³É¸ÄÔì¡£ÔÚºóÃæµÄÕÂ½ÚÖĞ£¬»áÏêÏ¸ÃèÊömigratorÊÇÈçºÎ×öµÄ£¬¼´Ê¹¶ÔÓÚÒ»Ğ©ÌØÊâµÄÇé¿ö£¬Ò²¿ÉÒÔÍ¨¹ı¸ømigratorÀ©³ä¹¦ÄÜ£¬¿ìËÙÂú×ãÒ»¼üÊ½¸ÄÔìµÄÒªÇó¡£
+
+Ê¹ÓÃmigratorÍê³É¸ÄÔì£¬Ê×ÏÈĞèÒªÏÂÔØ±¾ÏîÄ¿´úÂë£¬Ö´ĞĞ
 
 ```shell
+mvn clean install
+```
+»áÔÚ target Ä¿Â¼±àÒë³ö migrator-0.0.1-SNAPSHOT.jar¡£ È»ºó½« migrator-0.0.1-SNAPSHOT.jar ºÍ templates Ä¿Â¼¿½±´µ½Ò»¸ö³ÌĞòÔËĞĞÄ¿Â¼£¬±ÈÈç D:\migrator¡£È»ºóÔËĞĞ£º
+
+```shell
+# ½øÈëtargetÄ¿Â¼»òÕß½« migrator-0.0.1-SNAPSHOT.jar ÒÔ¼° templates Ä¿Â¼¿½±´µ½ÁíÍâµÄÄ¿Â¼
+cd D:\migrator\target 
 java -jar migrator-0.0.1-SNAPSHOT.jar ModifyHSFAction [PROJECT_HOME]
 ```
 
-ÆäÖĞPROJECT_HOMEÊÇĞèÒª¸ÄÔìµÄÏîÄ¿¸ùÄ¿Â¼¡£
+ÆäÖĞPROJECT_HOMEÊÇĞèÒª¸ÄÔìµÄÏîÄ¿¸ùÄ¿Â¼¡£³ÌĞòÔËĞĞÍê¿ÉÒÔÍê³ÉÒ»¼üÊ½ĞŞ¸Ä£¬Ò»Ğ©ÎŞ·¨´¦ÀíµÄÇé¿ö£¬»á´òÓ¡ÈÕÖ¾£¬ÕâĞ©Çé¿öĞèÒªÊÖ¹¤´¦Àí¡£±ÈÈç£º
+
+```text
+2022-03-17 16:51:35,740 [ERROR] [main] - Manual processing is required. Cause is [Interface definition not valid under @HSFConsumer annotation.].File is [D:\Code\spring-cloud-huawei-samples\migrate\hsf\hsf-pandora-boot\hsf-pandora-boot-provider\src\test\java\com\alibaba\edas\HelloServiceTest.java]. Line is [25] (ModifyHSFConsumerAction.java:67)
+2022-03-17 16:51:35,740 [ERROR] [main] - Manual processing is required. Cause is [Interface definition not valid under @HSFConsumer annotation.].File is [D:\Code\spring-cloud-huawei-samples\migrate\hsf\hsf-pandora-boot\hsf-pandora-boot-provider\src\test\java\com\alibaba\edas\HelloServiceTest.java]. Line is [27] (ModifyHSFConsumerAction.java:67)
+```
+
+* ÊÔÒ»ÊÔ
+
+[Srping Cloud Huawei Samples](https://github.com/huaweicloud/spring-cloud-huawei-samples/tree/master/migrate/hsf)Ìá¹©ÁËÒ»¸öHSFµÄÊ¾ÀıÏîÄ¿hsf-pandora-boot£¬Í¨¹ıÔËĞĞÃüÁî£¬¿ÉÒÔ½«ÏîÄ¿¸ÄÔìÎªSpring Cloud¡£ ¸ÄÔìÍê³Éºó£¬ÏÂÔØ[±¾µØÎ¢·şÎñÒıÇæ](https://support.huaweicloud.com/devg-cse/cse_devg_0036.html), ±àÒëºÍÔËĞĞ¸ÃÏîÄ¿¡£ Í¨¹ı¶Ô±È¸ÄÔìÇ°ºóµÄ²îÒì£¬¿ÉÒÔÁË½â¹¤¾ßµÄÍêÕûÔËĞĞ¹ı³Ì¡£
 
 ## migrator ¸ÄÔì²½ÖèÏêÏ¸ËµÃ÷
 
@@ -66,7 +84,11 @@ ModifyHSFAddBootstrapYamlActionµÄÖ÷Òª¹¦ÄÜÊÇÔÚÏîÄ¿µÄ src/main/resources Ä¿Â¼ÏÂÌí¼
 
 ModifyHSFMainClassActionµÄÖ÷Òª¹¦ÄÜÊÇÉ¨ÃèÄ¿Â¼ÏÂÃæµÄËùÓĞJAVAÎÄ¼ş£¬Ê¶±ğÎÄ¼şÊÇ·ñ°üº¬mainº¯Êı£¬²¢½«Ïà¹Ø pandora Âß¼­¸ÄÎª Spring Boot¡£
 
-# HSF Ç¨ÒÆ Spring Cluod ³£¼ûÎÊÌâ
+* ModifyHSFPomAction
+
+ModifyHSFPomActionµÄÖ÷Òª¹¦ÄÜÊÇÉ¨ÃèÄ¿Â¼ÏÂÃæµÄËùÓĞPOMÎÄ¼ş£¬É¾³ıHSFÏà¹ØµÄÒÀÀµ¡¢²å¼ş£¬Ôö¼ÓSpring CloudÏà¹ØµÄÒÀÀµ¡¢²å¼ş¡£
+
+# <a id="FAQ_HSF">HSF Ç¨ÒÆ Spring Cluod ³£¼ûÎÊÌâ</a>
 
 ## ×¢²á·¢ÏÖ
 
@@ -138,11 +160,70 @@ HSFÓÉÓÚºÜ¾ÃÃ»ÓĞ¸üĞÂ£¬ÒÀÀµÁËºÜ¶àÀÏµÄÈı·½¼ş£¬Èç¹ûÊ¹ÓÃ±È½ÏĞÂµÄSpring Cloud°æ±¾£¬»á¸
 
 DubboÇ¨ÒÆSpring CloudºÍHSFÇ¨ÒÆSpring Cloud·Ç³£ÀàËÆ£¬ ÏêÏ¸¿ÉÒÔ²Î¿¼[HSFÇ¨ÒÆSpring Cloud·½°¸·ÖÎöºÍ×î¼ÑÊµ¼ù](https://bbs.huaweicloud.com/blogs/298218)¡£
 
+## Ê¹ÓÃ migrator Íê³ÉÒ»¼üÊ½¸ÄÔì
+¶ÔÓÚ¶àÊıÏîÄ¿£¬¿ÉÒÔÍ¨¹ımigratorÒ»¼üÊ½Íê³É¸ÄÔì¡£ÔÚºóÃæµÄÕÂ½ÚÖĞ£¬»áÏêÏ¸ÃèÊömigratorÊÇÈçºÎ×öµÄ£¬¼´Ê¹¶ÔÓÚÒ»Ğ©ÌØÊâµÄÇé¿ö£¬Ò²¿ÉÒÔÍ¨¹ı¸ømigratorÀ©³ä¹¦ÄÜ£¬¿ìËÙÂú×ãÒ»¼üÊ½¸ÄÔìµÄÒªÇó¡£
+
+Ê¹ÓÃmigratorÍê³É¸ÄÔì£¬Ê×ÏÈĞèÒªÏÂÔØ±¾ÏîÄ¿´úÂë£¬Ö´ĞĞ
+
+```shell
+mvn clean install
+```
+»áÔÚ target Ä¿Â¼±àÒë³ö migrator-0.0.1-SNAPSHOT.jar¡£ È»ºó½« migrator-0.0.1-SNAPSHOT.jar ºÍ templates Ä¿Â¼¿½±´µ½Ò»¸ö³ÌĞòÔËĞĞÄ¿Â¼£¬±ÈÈç D:\migrator¡£È»ºóÔËĞĞ£º
+
+```shell
+# ½øÈëtargetÄ¿Â¼»òÕß½« migrator-0.0.1-SNAPSHOT.jar ÒÔ¼° templates Ä¿Â¼¿½±´µ½ÁíÍâµÄÄ¿Â¼
+cd D:\migrator\target 
+java -jar migrator-0.0.1-SNAPSHOT.jar ModifyDubboFAction [PROJECT_HOME]
+```
+
+ÆäÖĞPROJECT_HOMEÊÇĞèÒª¸ÄÔìµÄÏîÄ¿¸ùÄ¿Â¼¡£³ÌĞòÔËĞĞÍê¿ÉÒÔÍê³ÉÒ»¼üÊ½ĞŞ¸Ä£¬Ò»Ğ©ÎŞ·¨´¦ÀíµÄÇé¿ö£¬»á´òÓ¡ÈÕÖ¾£¬ÕâĞ©Çé¿öĞèÒªÊÖ¹¤´¦Àí¡£±ÈÈç£º
+
+```text
+2022-03-17 16:51:35,740 [ERROR] [main] - Manual processing is required. Cause is [Interface definition not valid under @HSFConsumer annotation.].File is [D:\Code\spring-cloud-huawei-samples\migrate\hsf\hsf-pandora-boot\hsf-pandora-boot-provider\src\test\java\com\alibaba\edas\HelloServiceTest.java]. Line is [25] (ModifyHSFConsumerAction.java:67)
+2022-03-17 16:51:35,740 [ERROR] [main] - Manual processing is required. Cause is [Interface definition not valid under @HSFConsumer annotation.].File is [D:\Code\spring-cloud-huawei-samples\migrate\hsf\hsf-pandora-boot\hsf-pandora-boot-provider\src\test\java\com\alibaba\edas\HelloServiceTest.java]. Line is [27] (ModifyHSFConsumerAction.java:67)
+```
+
+* ÊÔÒ»ÊÔ
+
+[Srping Cloud Huawei Samples](https://github.com/huaweicloud/spring-cloud-huawei-samples/tree/master/migrate/dubbo)Ìá¹©ÁËÒ»¸öDubboµÄÊ¾ÀıÏîÄ¿dubbo-demo£¬Í¨¹ıÔËĞĞÃüÁî£¬¿ÉÒÔ½«ÏîÄ¿¸ÄÔìÎªSpring Cloud¡£ ¸ÄÔìÍê³Éºó£¬ÏÂÔØ[±¾µØÎ¢·şÎñÒıÇæ](https://support.huaweicloud.com/devg-cse/cse_devg_0036.html), ±àÒëºÍÔËĞĞ¸ÃÏîÄ¿¡£ Í¨¹ı¶Ô±È¸ÄÔìÇ°ºóµÄ²îÒì£¬¿ÉÒÔÁË½â¹¤¾ßµÄÍêÕûÔËĞĞ¹ı³Ì¡£
+
+## migrator ¸ÄÔì²½ÖèÏêÏ¸ËµÃ÷
+
+ModifyDubboAction°üº¬ÈçÏÂ²Ù×÷£¬·Ö±ğÍê³É²»Í¬µÄ¸ÄÔìÈÎÎñ£º
+
+* ModifyDubboServiceAction
+
+ModifyDubboServiceActionµÄÖ÷Òª¹¦ÄÜÊÇÉ¨ÃèÄ¿Â¼ÏÂÃæµÄËùÓĞJAVAÎÄ¼ş£¬Ê¶±ğÎÄ¼şÊÇ·ñ°üº¬ @DubboService ±êÇ©£¬Èç¹û´æÔÚ£¬½«ÆäÌæ»»Îª @RestController¡£
+
+* ModifyDubboReferenceAction
+
+ModifyDubboReferenceActionµÄÖ÷Òª¹¦ÄÜÊÇÉ¨ÃèÄ¿Â¼ÏÂÃæµÄËùÓĞJAVAÎÄ¼ş£¬Ê¶Ê¶±ğÎÄ¼şÊÇ·ñ°üº¬ @DubboReference ±êÇ©£¬Èç¹û´æÔÚ£¬½«ÆäÌæ»»Îª @FeignClient¡£
+
+* ModifyDubboInterface2RestAction
+
+ModifyDubboInterface2RestActionµÄÖ÷Òª¹¦ÄÜÊÇÉ¨ÃèÄ¿Â¼ÏÂÃæµÄËùÓĞJAVAÎÄ¼ş£¬Ê×ÏÈÉ¨Ãè³ö°üº¬ @DubboService ±êÇ©µÄÎÄ¼ş£¬²¢´ÓÖĞ½âÎö³öĞèÒª´¦ÀíµÄ JAVA interfaceÎÄ¼ş£¬
+* È»ºó½« interface ÎÄ¼şĞŞ¸ÄÎª REST ·ç¸ñ¡£
+
+* ModifyDubboAddBootstrapYamlAction
+
+ModifyDubboAddBootstrapYamlActionµÄÖ÷Òª¹¦ÄÜÊÇÔÚÏîÄ¿µÄ src/main/resources Ä¿Â¼ÏÂÌí¼Ó bootstrap.yml ÎÄ¼ş¡£ »áÔÚ¸ùÄ¿Â¼£¬ÒÔ¼°¸ùÄ¿Â¼µÄµÚÒ»¼¶×ÓÄ¿Â¼²éÕÒ src/main/resources Ä¿Â¼¡£
+
+* ModifyDubboMainClassAction
+
+ModifyDubboMainClassActionµÄÖ÷Òª¹¦ÄÜÊÇÉ¨ÃèÄ¿Â¼ÏÂÃæµÄËùÓĞJAVAÎÄ¼ş£¬Ê¶±ğÎÄ¼şÊÇ·ñ°üº¬mainº¯Êı£¬²¢½«Ïà¹Ø @EnableDubbo Âß¼­¸ÄÎª Spring Boot¡£
+
+* ModifyDubboPomAction
+
+ModifyDubboPomActionµÄÖ÷Òª¹¦ÄÜÊÇÉ¨ÃèÄ¿Â¼ÏÂÃæµÄËùÓĞPOMÎÄ¼ş£¬É¾³ıDubboÏà¹ØµÄÒÀÀµ¡¢²å¼ş£¬Ôö¼ÓSpring CloudÏà¹ØµÄÒÀÀµ¡¢²å¼ş¡£
+
 # Dubbo Ç¨ÒÆ Spring Cloud ³£¼ûÎÊÌâ
+DubboÇ¨ÒÆµ½Spring CloudµÄ³£¼ûÎÊÌâºÍHSFºÜÀàËÆ£¬¿ÉÒÔ²Î¿¼ [HSF Ç¨ÒÆ Spring Cloud ³£¼ûÎÊÌâ](#FAQ_HSF)
 
 # ÎªmigratorÏîÄ¿¹±Ï×´úÂë
 
-Èç¹ûÄãĞèÒªÊ¹ÓÃmigrator£¬²¢ÇÒÓĞĞ©ÌØÊâµÄ¿ª·¢³¡¾°ĞèÒª²¹³ä¹¦ÄÜ£¬»¶Ó­¸ømigratorÌá½»´úÂë¡£Äã¿ÉÒÔÍ¨¹ı±ê×¼µÄ´´½¨PRµÄÁ÷³ÌÌá½»¸Ä¶¯£¬¾­¹ıÏîÄ¿ÉóºËºó¿ÉÒÔºÏÈëÏîÄ¿¡£ÎªÁË±£Ö¤¹¤¾ßµÄÖÊÁ¿£¬ÔÚÌá½»¹¦ÄÜµÄÊ±ºò£¬ÇëÒ»²¢Ìá½»Ç¡µ±µÄ²âÊÔ´úÂë¡£
+Èç¹ûÄãÕıÔÚÊ¹ÓÃmigrator£¬»á·¢ÏÖÊµ¼ÊÏîÄ¿ÓĞºÜ¶à²îÒì²¢²»ÄÜÍêÈ«Ò»¼üÊ½½â¾ö¡£Ê¹ÓÃ×Ô¶¯»¯¹¤¾ßÍê³ÉÇ¨ÒÆµÄºÃ´¦³ıÁËÌáÉıÖØ¸´¹¤×÷µÄĞ§ÂÊ£¬»¹¿ÉÒÔ±ÜÃâÊÖ¹¤ĞŞ¸ÄµÄÈËÎªÊèÂ©´øÀ´µÄ¹¤×÷Á¿Ôö¼Ó¡£Òò´Ë£¬ÔÚÍê³É1~2¸ö´ú±íĞÔ·şÎñ¸ÄÔìºó£¬½«ÖØ¸´²½Öè×Ô¶¯»¯£¬ÊÇÌáÉıĞ§ÂÊºÍ½µµÍ¸ÄÔì·çÏÕ·Ç³£ÖØÒªµÄÊÖ¶Î¡£Äã¿ÉÒÔÏÂÔØmigrator´úÂë£¬²¢×öÉÙÁ¿ĞŞ¸Ä¾Í¿ÉÒÔÍê³ÉÕâĞ©¹¤×÷¡£
+
+»¶Ó­¸ømigratorÌá½»´úÂë¡£Äã¿ÉÒÔÍ¨¹ı±ê×¼µÄ´´½¨PRµÄÁ÷³ÌÌá½»¸Ä¶¯£¬¾­¹ıÏîÄ¿ÉóºËºó¿ÉÒÔºÏÈëÏîÄ¿¡£ÎªÁË±£Ö¤¹¤¾ßµÄÖÊÁ¿£¬ÔÚÌá½»¹¦ÄÜµÄÊ±ºò£¬ÇëÒ»²¢Ìá½»Ç¡µ±µÄ²âÊÔ´úÂë¡£
 
 ¶ÔÓÚ±¾wikiµÄ´íÂ©£¬»òÕß°ïÖú²¹³ä³£¼ûÎÊÌâ£¬¿ÉÒÔÍ¨¹ımigrator issues½øĞĞÎÊÌâ·´À¡¡£¶ÔÓÚÏîÄ¿µÄ¹¦ÄÜ¹æ»®ºÍ½¨Òé£¬Ò²¿ÉÒÔÍ¨¹ımigrator issues½øĞĞ·´À¡¡£
 
