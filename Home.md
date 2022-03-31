@@ -24,6 +24,186 @@
 * [HSF Dubbo RPC改造为Spring Cloud序列化问题](https://github.com/huaweicloud/spring-cloud-huawei/wiki/HSF-Dubbo-RPC%E6%94%B9%E9%80%A0%E4%B8%BASpring-Cloud%E5%BA%8F%E5%88%97%E5%8C%96%E9%97%AE%E9%A2%98)
 * [三方软件版本管理策略及冲突解决](https://support.huaweicloud.com/bestpractice-cse/cse_bestpractice_0004.html)
 
+# Nacos + Spring Cloud 迁移 CSE + Spring Cloud
+将 Nacos 迁移 CSE， 主要解决如下问题：
+
+* 将Nacos相关的依赖替换为CSE相关依赖
+* 增加CSE相关配置
+* Nacos一些使用习惯的调整，比如如何规划服务配置和逻辑隔离等
+
+前两个问题可以通过工具完成，后面一个问题请参考常见问题处理。本文参考了 [Spring Cloud Alibaba + Nacos 如何迁移到 Spring Cloud Huawei + CSE](https://github.com/huaweicloud/spring-cloud-huawei-samples/issues/10) ，并对内容做了一些优化。
+
+## 使用 migrator 完成一键式改造
+
+对于多数项目，可以通过migrator一键式完成改造。在后面的章节中，会详细描述migrator是如何做的，即使对于一些特殊的情况，也可以通过给migrator扩充功能，快速满足一键式改造的要求。
+
+使用migrator完成改造，首先需要下载本项目代码，执行
+
+```shell
+mvn clean install
+```
+会在 target 目录编译出 migrator-0.0.1-SNAPSHOT.jar。 然后将 migrator-0.0.1-SNAPSHOT.jar 和 templates 目录拷贝到一个程序运行目录，比如 D:\migrator。然后运行：
+
+```shell
+# 进入target目录或者将 migrator-0.0.1-SNAPSHOT.jar 以及 templates 目录拷贝到另外的目录
+cd D:\migrator\target 
+java -jar migrator-0.0.1-SNAPSHOT.jar ModifyNacosAction [PROJECT_HOME]
+```
+
+其中PROJECT_HOME是需要改造的项目根目录。程序运行完可以完成一键式修改，一些无法处理的情况，会打印日志，这些情况需要手工处理。比如：
+
+```text
+2022-03-17 16:51:35,740 [ERROR] [main] - Manual processing is required. Cause is ...
+```
+
+* 试一试
+
+[Srping Cloud Huawei Samples](https://github.com/huaweicloud/spring-cloud-huawei-samples/tree/master/migrate/nacos) 提供了一个Nacos的示例项目nacos-springcloud，通过运行命令，可以将项目改造为CSE + Spring Cloud。 改造完成后，下载[本地微服务引擎](https://support.huaweicloud.com/devg-cse/cse_devg_0036.html), 编译和运行该项目。 通过对比改造前后的差异，可以了解工具的完整运行过程。
+
+## migrator 改造步骤详细说明
+
+ModifyNacosAction包含如下操作，分别完成不同的改造任务：
+
+* ModifyNacosPomAction
+
+ModifyNacosPomAction的主要功能是扫描目录下面的所有POM文件，将Nacos相关依赖替换为CSE相关依赖。
+
+* ModifyNacosAddBootstrapYamlAction
+
+ModifyNacosAddBootstrapYamlAction的主要功能是在项目的 src/main/resources 目录下添加 bootstrap.yml 文件。 会在根目录，以及根目录的第一级子目录查找 src/main/resources 目录。
+
+# <a id="FAQ_NACOS">Nacos + Spring Cloud 迁移 CSE + Spring Cluod 常见问题</a>
+
+## 注册发现：应用隔离和环境隔离
+Spring Cloud Alibaba的Nacos有namespace等概念支持逻辑隔离， CSE也支持应用隔离和环境隔离，不同的应用和环境是无法相互发现的，配置也支持不同的下发维度。配置项：
+
+```
+server:
+  # 默认为空， 可以配置 production, testing, development等
+  env: production 
+spring:
+  application:
+    # 微服务名称
+    name: basic-provider
+  cloud:
+    servicecomb:
+      discovery:
+        # 应用名称。应用名称相同的微服务可以相互调用。 否则不能发现调用。 配置也可以定义应用生效，或者全局生效。
+        appName: basic-application
+        serviceName: ${spring.application.name}
+```
+
+##  配置管理：yaml配置文件迁移
+
+Nacos通过namespace、data-id等概念指定一个微服务能够使用哪些配置，通过这些概念，用户可以管理一些微服务共用的配置，以及针对某一个微服务的独特配置。  CSE配置管理的概念和Nacos不同，CSE可以创建应用配置，这些应用配置默认下发到相同应用名称的所有微服务；微服务配置则下发到应用名称和微服务名称都相同的微服务；CSE还可以创建自定义配置，这些配置下发到哪个微服务，由微服务自己在配置文件确定：
+
+```
+spring:
+  cloud:
+    servicecomb:
+      config:
+        kie:
+          # 默认值是public
+          customLabel: public
+          # 默认值是空字符串
+          customLabelValue: default
+```
+
+当微服务配置了 customLabel 和 customLabelValue 后， 配置中心的配置项如果存在label key = customLabel 并且 label value = customLabelValue， 那么这个配置会下发到该微服务。
+
+## 服务治理：网关流控迁移
+
+Spring Cloud Alibaba集成Sentinel以后， 可以通过实现一个 GlobalFilter， 集成sentinel的功能。 Spring Cloud Huawei也可以使用[基于动态配置的流量特征治理](https://github.com/huaweicloud/spring-cloud-huawei/wiki/%E5%9F%BA%E4%BA%8E%E5%8A%A8%E6%80%81%E9%85%8D%E7%BD%AE%E7%9A%84%E6%B5%81%E9%87%8F%E7%89%B9%E5%BE%81%E6%B2%BB%E7%90%86) 。 基本开发流程非常简单，只需要在路由Filter中使用该功能即可
+
+```
+spring:
+  main:
+    web-application-type: reactive
+  cloud:
+    gateway:
+      routes:
+        - id: basic-consumer
+          uri: lb://basic-consumer
+          filters:
+            ## 使用基于动态配置的流量特征治理
+            - name: governance  
+          predicates:
+            - Path=/**
+```
+
+* 使用动态配置的方式下发流控规则
+
+```
+## rate limiting configuration
+servicecomb:
+  matchGroup:
+    allOperation: |
+      matches:
+        - apiPath:
+            prefix: "/"
+  rateLimiting:
+    allOperation: |
+      rate: 100
+```
+
+流控规则也可以统一放到配置文件，通过配置中心下发， 也可以通过CSE服务治理功能进行交互式创建。
+
+# Eureka + Spring Cloud 迁移 CSE + Spring Cloud
+将 Eureka 迁移 CSE， 主要解决如下问题：
+
+* 将Eureka相关的依赖替换为CSE相关依赖
+* 增加CSE相关配置
+* Eureka一些使用习惯的调整，比如如何规划服务配置和逻辑隔离等
+
+前两个问题可以通过工具完成，后面一个问题请参考常见问题处理。Eureka 迁移 CSE 和 Nacos 迁移 CSE非常类似，相关原理描述和常见问题，可以参考 Nacos + Spring Cloud 迁移 CSE + Spring Cloud。 
+
+## 使用 migrator 完成一键式改造
+
+对于多数项目，可以通过migrator一键式完成改造。在后面的章节中，会详细描述migrator是如何做的，即使对于一些特殊的情况，也可以通过给migrator扩充功能，快速满足一键式改造的要求。
+
+使用migrator完成改造，首先需要下载本项目代码，执行
+
+```shell
+mvn clean install
+```
+会在 target 目录编译出 migrator-0.0.1-SNAPSHOT.jar。 然后将 migrator-0.0.1-SNAPSHOT.jar 和 templates 目录拷贝到一个程序运行目录，比如 D:\migrator。然后运行：
+
+```shell
+# 进入target目录或者将 migrator-0.0.1-SNAPSHOT.jar 以及 templates 目录拷贝到另外的目录
+cd D:\migrator\target 
+java -jar migrator-0.0.1-SNAPSHOT.jar ModifyEurekaAction [PROJECT_HOME]
+```
+
+其中PROJECT_HOME是需要改造的项目根目录。程序运行完可以完成一键式修改，一些无法处理的情况，会打印日志，这些情况需要手工处理。比如：
+
+```text
+2022-03-17 16:51:35,740 [ERROR] [main] - Manual processing is required. Cause is ...
+```
+
+* 试一试
+
+[Srping Cloud Huawei Samples](https://github.com/huaweicloud/spring-cloud-huawei-samples/tree/master/migrate/eureka) 提供了一个Eureka的示例项目eureka-springcloud，通过运行命令，可以将项目改造为CSE + Spring Cloud。 改造完成后，下载[本地微服务引擎](https://support.huaweicloud.com/devg-cse/cse_devg_0036.html), 编译和运行该项目。 通过对比改造前后的差异，可以了解工具的完整运行过程。
+
+## migrator 改造步骤详细说明
+
+ModifyEurekaAction包含如下操作，分别完成不同的改造任务：
+
+* ModifyEurekaPomAction
+
+ModifyEurekaPomAction的主要功能是扫描目录下面的所有POM文件，将Eureka相关依赖替换为CSE相关依赖。
+
+* ModifyEurekaAddBootstrapYamlAction
+
+ModifyEurekaAddBootstrapYamlAction的主要功能是在项目的 src/main/resources 目录下添加 bootstrap.yml 文件。 会在根目录，以及根目录的第一级子目录查找 src/main/resources 目录。
+
+* ModifyEurekaMainClassAction
+
+ModifyEurekaMainClassAction的主要功能是扫描目录下面的所有JAVA文件，识别文件是否包含main函数，并将 @EnableEurekaServer 或者 @EnableEurekaClient 改为 @EnableDiscoveryClient。
+
+# <a id="FAQ_EUREKA">Eureka + Spring Cloud 迁移 CSE + Spring Cluod 常见问题</a>
+
+Eureka 迁移和 Nacos 迁移非常类似， 请参考[Nacos + Spring Cloud 迁移 CSE + Spring Cluod 常见问题](#FAQ_NACOS) 。
+
 # HSF 迁移 Spring Cloud
 将 HSF 迁移 Spring Cloud， 主要需要解决如下几个问题：
 
@@ -53,8 +233,7 @@ java -jar migrator-0.0.1-SNAPSHOT.jar ModifyHSFAction [PROJECT_HOME]
 其中PROJECT_HOME是需要改造的项目根目录。程序运行完可以完成一键式修改，一些无法处理的情况，会打印日志，这些情况需要手工处理。比如：
 
 ```text
-2022-03-17 16:51:35,740 [ERROR] [main] - Manual processing is required. Cause is [Interface definition not valid under @HSFConsumer annotation.].File is [D:\Code\spring-cloud-huawei-samples\migrate\hsf\hsf-pandora-boot\hsf-pandora-boot-provider\src\test\java\com\alibaba\edas\HelloServiceTest.java]. Line is [25] (ModifyHSFConsumerAction.java:67)
-2022-03-17 16:51:35,740 [ERROR] [main] - Manual processing is required. Cause is [Interface definition not valid under @HSFConsumer annotation.].File is [D:\Code\spring-cloud-huawei-samples\migrate\hsf\hsf-pandora-boot\hsf-pandora-boot-provider\src\test\java\com\alibaba\edas\HelloServiceTest.java]. Line is [27] (ModifyHSFConsumerAction.java:67)
+2022-03-17 16:51:35,740 [ERROR] [main] - Manual processing is required. Cause is ...
 ```
 
 * 试一试
@@ -180,8 +359,7 @@ java -jar migrator-0.0.1-SNAPSHOT.jar ModifyDubboFAction [PROJECT_HOME]
 其中PROJECT_HOME是需要改造的项目根目录。程序运行完可以完成一键式修改，一些无法处理的情况，会打印日志，这些情况需要手工处理。比如：
 
 ```text
-2022-03-17 16:51:35,740 [ERROR] [main] - Manual processing is required. Cause is [Interface definition not valid under @HSFConsumer annotation.].File is [D:\Code\spring-cloud-huawei-samples\migrate\hsf\hsf-pandora-boot\hsf-pandora-boot-provider\src\test\java\com\alibaba\edas\HelloServiceTest.java]. Line is [25] (ModifyHSFConsumerAction.java:67)
-2022-03-17 16:51:35,740 [ERROR] [main] - Manual processing is required. Cause is [Interface definition not valid under @HSFConsumer annotation.].File is [D:\Code\spring-cloud-huawei-samples\migrate\hsf\hsf-pandora-boot\hsf-pandora-boot-provider\src\test\java\com\alibaba\edas\HelloServiceTest.java]. Line is [27] (ModifyHSFConsumerAction.java:67)
+2022-03-17 16:51:35,740 [ERROR] [main] - Manual processing is required. Cause is ...
 ```
 
 * 试一试
