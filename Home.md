@@ -24,7 +24,7 @@
 * [HSF Dubbo RPC¸ÄÔìÎªSpring CloudÐòÁÐ»¯ÎÊÌâ](https://github.com/huaweicloud/spring-cloud-huawei/wiki/HSF-Dubbo-RPC%E6%94%B9%E9%80%A0%E4%B8%BASpring-Cloud%E5%BA%8F%E5%88%97%E5%8C%96%E9%97%AE%E9%A2%98)
 * [Èý·½Èí¼þ°æ±¾¹ÜÀí²ßÂÔ¼°³åÍ»½â¾ö](https://support.huaweicloud.com/bestpractice-cse/cse_bestpractice_0004.html)
 
-# Nacos + Spring Cloud Ç¨ÒÆ CSE + Spring Cloud
+# Nacos + Spring CloudÇ¨ÒÆCSE
 ½« Nacos Ç¨ÒÆ CSE£¬ Ö÷Òª½â¾öÈçÏÂÎÊÌâ£º
 
 * ½«NacosÏà¹ØµÄÒÀÀµÌæ»»ÎªCSEÏà¹ØÒÀÀµ
@@ -72,9 +72,9 @@ ModifyNacosPomActionµÄÖ÷Òª¹¦ÄÜÊÇÉ¨ÃèÄ¿Â¼ÏÂÃæµÄËùÓÐPOMÎÄ¼þ£¬½«NacosÏà¹ØÒÀÀµÌæ»»Îª
 
 ModifyNacosAddBootstrapYamlActionµÄÖ÷Òª¹¦ÄÜÊÇÔÚÏîÄ¿µÄ src/main/resources Ä¿Â¼ÏÂÌí¼Ó bootstrap.yml ÎÄ¼þ¡£ »áÔÚ¸ùÄ¿Â¼£¬ÒÔ¼°¸ùÄ¿Â¼µÄµÚÒ»¼¶×ÓÄ¿Â¼²éÕÒ src/main/resources Ä¿Â¼¡£
 
-# <a id="FAQ_NACOS">Nacos + Spring Cloud Ç¨ÒÆ CSE + Spring Cluod ³£¼ûÎÊÌâ</a>
+## <a id="FAQ_NACOS">Nacos + Spring CloudÇ¨ÒÆCSE³£¼ûÎÊÌâ</a>
 
-## ×¢²á·¢ÏÖ£ºÓ¦ÓÃ¸ôÀëºÍ»·¾³¸ôÀë
+### ×¢²á·¢ÏÖ£ºÓ¦ÓÃ¸ôÀëºÍ»·¾³¸ôÀë
 Spring Cloud AlibabaµÄNacosÓÐnamespaceµÈ¸ÅÄîÖ§³ÖÂß¼­¸ôÀë£¬ CSEÒ²Ö§³ÖÓ¦ÓÃ¸ôÀëºÍ»·¾³¸ôÀë£¬²»Í¬µÄÓ¦ÓÃºÍ»·¾³ÊÇÎÞ·¨Ïà»¥·¢ÏÖµÄ£¬ÅäÖÃÒ²Ö§³Ö²»Í¬µÄÏÂ·¢Î¬¶È¡£ÅäÖÃÏî£º
 
 ```
@@ -93,7 +93,7 @@ spring:
         serviceName: ${spring.application.name}
 ```
 
-##  ÅäÖÃ¹ÜÀí£ºyamlÅäÖÃÎÄ¼þÇ¨ÒÆ
+###  ÅäÖÃ¹ÜÀí£ºyamlÅäÖÃÎÄ¼þÇ¨ÒÆ
 
 NacosÍ¨¹ýnamespace¡¢data-idµÈ¸ÅÄîÖ¸¶¨Ò»¸öÎ¢·þÎñÄÜ¹»Ê¹ÓÃÄÄÐ©ÅäÖÃ£¬Í¨¹ýÕâÐ©¸ÅÄî£¬ÓÃ»§¿ÉÒÔ¹ÜÀíÒ»Ð©Î¢·þÎñ¹²ÓÃµÄÅäÖÃ£¬ÒÔ¼°Õë¶ÔÄ³Ò»¸öÎ¢·þÎñµÄ¶ÀÌØÅäÖÃ¡£  CSEÅäÖÃ¹ÜÀíµÄ¸ÅÄîºÍNacos²»Í¬£¬CSE¿ÉÒÔ´´½¨Ó¦ÓÃÅäÖÃ£¬ÕâÐ©Ó¦ÓÃÅäÖÃÄ¬ÈÏÏÂ·¢µ½ÏàÍ¬Ó¦ÓÃÃû³ÆµÄËùÓÐÎ¢·þÎñ£»Î¢·þÎñÅäÖÃÔòÏÂ·¢µ½Ó¦ÓÃÃû³ÆºÍÎ¢·þÎñÃû³Æ¶¼ÏàÍ¬µÄÎ¢·þÎñ£»CSE»¹¿ÉÒÔ´´½¨×Ô¶¨ÒåÅäÖÃ£¬ÕâÐ©ÅäÖÃÏÂ·¢µ½ÄÄ¸öÎ¢·þÎñ£¬ÓÉÎ¢·þÎñ×Ô¼ºÔÚÅäÖÃÎÄ¼þÈ·¶¨£º
 
@@ -111,7 +111,7 @@ spring:
 
 µ±Î¢·þÎñÅäÖÃÁË customLabel ºÍ customLabelValue ºó£¬ ÅäÖÃÖÐÐÄµÄÅäÖÃÏîÈç¹û´æÔÚlabel key = customLabel ²¢ÇÒ label value = customLabelValue£¬ ÄÇÃ´Õâ¸öÅäÖÃ»áÏÂ·¢µ½¸ÃÎ¢·þÎñ¡£
 
-## ·þÎñÖÎÀí£ºÍø¹ØÁ÷¿ØÇ¨ÒÆ
+### ·þÎñÖÎÀí£ºÍø¹ØÁ÷¿ØÇ¨ÒÆ
 
 Spring Cloud Alibaba¼¯³ÉSentinelÒÔºó£¬ ¿ÉÒÔÍ¨¹ýÊµÏÖÒ»¸ö GlobalFilter£¬ ¼¯³ÉsentinelµÄ¹¦ÄÜ¡£ Spring Cloud HuaweiÒ²¿ÉÒÔÊ¹ÓÃ[»ùÓÚ¶¯Ì¬ÅäÖÃµÄÁ÷Á¿ÌØÕ÷ÖÎÀí](https://github.com/huaweicloud/spring-cloud-huawei/wiki/%E5%9F%BA%E4%BA%8E%E5%8A%A8%E6%80%81%E9%85%8D%E7%BD%AE%E7%9A%84%E6%B5%81%E9%87%8F%E7%89%B9%E5%BE%81%E6%B2%BB%E7%90%86) ¡£ »ù±¾¿ª·¢Á÷³Ì·Ç³£¼òµ¥£¬Ö»ÐèÒªÔÚÂ·ÓÉFilterÖÐÊ¹ÓÃ¸Ã¹¦ÄÜ¼´¿É
 
@@ -148,7 +148,7 @@ servicecomb:
 
 Á÷¿Ø¹æÔòÒ²¿ÉÒÔÍ³Ò»·Åµ½ÅäÖÃÎÄ¼þ£¬Í¨¹ýÅäÖÃÖÐÐÄÏÂ·¢£¬ Ò²¿ÉÒÔÍ¨¹ýCSE·þÎñÖÎÀí¹¦ÄÜ½øÐÐ½»»¥Ê½´´½¨¡£
 
-# Eureka + Spring Cloud Ç¨ÒÆ CSE + Spring Cloud
+# Eureka + Spring Cloud Ç¨ÒÆ CSE
 ½« Eureka Ç¨ÒÆ CSE£¬ Ö÷Òª½â¾öÈçÏÂÎÊÌâ£º
 
 * ½«EurekaÏà¹ØµÄÒÀÀµÌæ»»ÎªCSEÏà¹ØÒÀÀµ
@@ -200,7 +200,7 @@ ModifyEurekaAddBootstrapYamlActionµÄÖ÷Òª¹¦ÄÜÊÇÔÚÏîÄ¿µÄ src/main/resources Ä¿Â¼ÏÂ
 
 ModifyEurekaMainClassActionµÄÖ÷Òª¹¦ÄÜÊÇÉ¨ÃèÄ¿Â¼ÏÂÃæµÄËùÓÐJAVAÎÄ¼þ£¬Ê¶±ðÎÄ¼þÊÇ·ñ°üº¬mainº¯Êý£¬²¢½« @EnableEurekaServer »òÕß @EnableEurekaClient ¸ÄÎª @EnableDiscoveryClient¡£
 
-# <a id="FAQ_EUREKA">Eureka + Spring Cloud Ç¨ÒÆ CSE + Spring Cluod ³£¼ûÎÊÌâ</a>
+## <a id="FAQ_EUREKA">Eureka + Spring Cloud Ç¨ÒÆCSE³£¼ûÎÊÌâ</a>
 
 Eureka Ç¨ÒÆºÍ Nacos Ç¨ÒÆ·Ç³£ÀàËÆ£¬ Çë²Î¿¼[Nacos + Spring Cloud Ç¨ÒÆ CSE + Spring Cluod ³£¼ûÎÊÌâ](#FAQ_NACOS) ¡£
 
@@ -268,16 +268,16 @@ ModifyHSFMainClassActionµÄÖ÷Òª¹¦ÄÜÊÇÉ¨ÃèÄ¿Â¼ÏÂÃæµÄËùÓÐJAVAÎÄ¼þ£¬Ê¶±ðÎÄ¼þÊÇ·ñ°üº¬
 
 ModifyHSFPomActionµÄÖ÷Òª¹¦ÄÜÊÇÉ¨ÃèÄ¿Â¼ÏÂÃæµÄËùÓÐPOMÎÄ¼þ£¬É¾³ýHSFÏà¹ØµÄÒÀÀµ¡¢²å¼þ£¬Ôö¼ÓSpring CloudÏà¹ØµÄÒÀÀµ¡¢²å¼þ¡£
 
-# <a id="FAQ_HSF">HSF Ç¨ÒÆ Spring Cluod ³£¼ûÎÊÌâ</a>
+## <a id="FAQ_HSF">HSF Ç¨ÒÆ Spring Cluod ³£¼ûÎÊÌâ</a>
 
-## ×¢²á·¢ÏÖ
+### ×¢²á·¢ÏÖ
 
 HSF»ùÓÚ¡°½Ó¿Ú¡±½øÐÐ·þÎñ·¢ÏÖ£¬Spring CloudÊÇ»ùÓÚ¡°·þÎñÃû¡±½øÐÐ×¢²á·¢ÏÖ£¬Õâ¸ö²îÒì»á´øÀ´ÈçÏÂÓ°Ïì£º
 
 * HSFÒ»¸öÎ¢·þÎñµÄ½Ó¿Ú¿ÉÄÜ´æÔÚ¶à¸ö·Ö×é£¬Ã¿¸ö·Ö×éÊ¹ÓÃ²»Ò»ÑùµÄÃû×Ö¡£´´½¨·þÎñÒýÓÃµÄÊ±ºò£¬Ê¹ÓÃ·Ö×éµÄÃû³Æ¡£ÇÐ»»ÎªSpring CloudÒÔºó£¬ÕâÐ©Ãû×Ö¶¼±ØÐëÊ¹ÓÃÎ¢·þÎñÃû×Öspring.application.name ¡£Î¢·þÎñÃüÃû·Ç³£ÖØÒª£¬ÒòÎªÆäËû·þÎñ»áÊ¹ÓÃÎ¢·þÎñÃû×Ö±íÊ¾µØÖ·£¬Èç¹ûÃû×ÖËæÒâÐÞ¸Ä£¬»áµ¼ÖÂÕÒ²»µ½·þÎñÊµÀý£¬µ÷ÓÃÊ§°Ü¡£
 * HSF¶¨ÒåÒ»¸ö½Ó¿Ú£¬¿ÉÒÔÔÚ²»Í¬µÄÎ¢·þÎñÌá¹©ÊµÏÖ£¬·þÎñ·¢ÏÖ»á°ÑÕâÐ©ÊµÏÖµ±³ÉÒ»¸ö·þÎñ½øÐÐ¸ºÔØ¾ùºâÇëÇó¡£Spring CloudÖ»ÄÜ¹»ÔÚÎ¢·þÎñµÄÊµÀý·¶Î§ÄÚ×ö¸ºÔØ¾ùºâ£¬²»Ö§³ÖÕâÖÖÓÃ·¨¡£
 
-## ÐòÁÐ»¯
+### ÐòÁÐ»¯
 
 HSFÊ¹ÓÃHessionÐòÁÐ»¯£¬ÄÜ¹»ÐòÁÐ»¯Òì³£ÀàÐÍ£¬Spring CloudÊ¹ÓÃJacksonÐòÁÐ»¯£¬²»ÄÜ¹»ÐòÁÐ»¯Òì³£ÀàÐÍ£¬Õâ¸ö²îÒì»á´øÀ´ÈçÏÂÓ°Ïì£º
 
@@ -285,7 +285,7 @@ HSFÊ¹ÓÃHessionÐòÁÐ»¯£¬ÄÜ¹»ÐòÁÐ»¯Òì³£ÀàÐÍ£¬Spring CloudÊ¹ÓÃJacksonÐòÁÐ»¯£¬²»ÄÜ¹»Ð
 * ¶ÔÓÚÒ»Ð©ÌØÊâÀàÐÍ£¬±ÈÈçMap<String,Object>,Èç¹ûÊý¾Ý°üº¬<String,Byte>ÀàÐÍ£¬HSFÄÜ¹»Õý³£¹¤×÷¡£µ«ÊÇSpring Cloud£¬»áÅ×³öjava.lang.ClassCastException: java.lang.Integer cannot be cast to java.lang.ByteÒì³£¡£Spring Cloud·´ÐòÁÐ»¯ObjectÀàÐÍºó£¬ÎÞÀàÐÍÐÅÏ¢£¬»á×Ô¶¯Ê¹ÓÃInteger¡£ÕâÖÖÇé¿ö£¬¿Í»§¶Ë²»ÄÜ¹»¼ÙÉè·þÎñ¶ËµÄÀàÐÍ£¬ÐèÒª×öºÃÀàÐÍ¼ì²é¡£±ÈÈç¶ÔÓÚÊý×ÖÀàÐÍ£¬¿ÉÒÔÊ¹ÓÃ£º ((Number)req.get("partyId")).longValue()
 * ÔÚÊ¹ÓÃSpring CloudµÄÊ±ºò£¬¾¡¿ÉÄÜ±ÜÃâÊ¹ÓÃObject, JsonObject£¬Collection<?>µÈ·ºÐÍÀàÐÍ×÷Îª²ÎÊý£¬±ÜÃâÀàÐÍ¼ì²é´íÎó¡£±ØÐëÊ¹ÓÃµÄÊ±ºò£¬¿Í»§¶Ë²»ÄÜ¼ÙÉèÀàÐÍ£¬ÐèÒª×öºÃÀàÐÍ¼ì²éºÍÅÐ¶Ï¡£
 
-## ÔËÐÐÊ±
+### ÔËÐÐÊ±
 
 HSFÇëÇóµÄÊ±ºò£¬²»×ßSpring BootµÄTomcatºÍServletÐ­Òé£¬SpringÏà¹ØµÄÀ¹½Ø»úÖÆ£¬±ÈÈçFilter¡¢ÈÏÖ¤¼øÈ¨µÈ¶¼²»»áÉúÐ§¡£Èç¹ûÏµÍ³»ùÓÚSpring Security×öÁËºÜ¶àÀ©Õ¹£¬Spring Cloud¿ò¼ÜÏÂ£¬ÕâÐ©À©Õ¹»áÉúÐ§¡£ÐèÒªÏÔÊ¾µÄ¹Ø±ÕÈÏÖ¤¡£ÌØ±ðÊÇ¶ÔÓÚÖÐÌ¨ÕâÐ©Ê¹ÓÃHSF¿ò¼Ü²»ÐèÒª¿ªÆôÈÏÖ¤µÄ³¡¾°¡£Õâ¸ö²îÒì»á´øÀ´ÈçÏÂÓ°Ïì£º
 
@@ -302,7 +302,7 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
 }
 ```
 
-## ³¬Ê±ÅäÖÃ
+### ³¬Ê±ÅäÖÃ
 
 HSF¿ÉÒÔÔÚHSFProvider¡¢HSFConsumerÉèÖÃ½Ó¿ÚÇëÇó³¬Ê±Ê±¼ä¡£Spring CloudÍ¨¹ýÉèÖÃFeignµÄ³¬Ê±Ê±¼ä¡£Õâ¸ö²îÒì»á´øÀ´ÈçÏÂÓ°Ïì£º
 
@@ -317,7 +317,7 @@ HSF¿ÉÒÔÔÚHSFProvider¡¢HSFConsumerÉèÖÃ½Ó¿ÚÇëÇó³¬Ê±Ê±¼ä¡£Spring CloudÍ¨¹ýÉèÖÃFeign
          feign.client.config.updateCreditPriceService.read-timeout=15000
         ```
 		
-## Èý·½Èí¼þÉý¼¶
+### Èý·½Èí¼þÉý¼¶
 
 HSFÓÉÓÚºÜ¾ÃÃ»ÓÐ¸üÐÂ£¬ÒÀÀµÁËºÜ¶àÀÏµÄÈý·½¼þ£¬Èç¹ûÊ¹ÓÃ±È½ÏÐÂµÄSpring Cloud°æ±¾£¬»á¸üÐÂºÜ¶àÈý·½¼þ£¬´Ó¶øµ¼ÖÂÒ»Ð©¼æÈÝÐÔÎÊÌâ¡£ ³£¼ûµÄÇé¿ö°üÀ¨£º
 
@@ -395,7 +395,7 @@ ModifyDubboMainClassActionµÄÖ÷Òª¹¦ÄÜÊÇÉ¨ÃèÄ¿Â¼ÏÂÃæµÄËùÓÐJAVAÎÄ¼þ£¬Ê¶±ðÎÄ¼þÊÇ·ñ°ü
 
 ModifyDubboPomActionµÄÖ÷Òª¹¦ÄÜÊÇÉ¨ÃèÄ¿Â¼ÏÂÃæµÄËùÓÐPOMÎÄ¼þ£¬É¾³ýDubboÏà¹ØµÄÒÀÀµ¡¢²å¼þ£¬Ôö¼ÓSpring CloudÏà¹ØµÄÒÀÀµ¡¢²å¼þ¡£
 
-# Dubbo Ç¨ÒÆ Spring Cloud ³£¼ûÎÊÌâ
+## Dubbo Ç¨ÒÆ Spring Cloud ³£¼ûÎÊÌâ
 DubboÇ¨ÒÆµ½Spring CloudµÄ³£¼ûÎÊÌâºÍHSFºÜÀàËÆ£¬¿ÉÒÔ²Î¿¼ [HSF Ç¨ÒÆ Spring Cloud ³£¼ûÎÊÌâ](#FAQ_HSF)
 
 # ÎªmigratorÏîÄ¿¹±Ï×´úÂë
