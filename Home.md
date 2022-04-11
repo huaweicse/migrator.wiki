@@ -24,6 +24,118 @@
 * [HSF Dubbo RPC改造为Spring Cloud序列化问题](https://github.com/huaweicloud/spring-cloud-huawei/wiki/HSF-Dubbo-RPC%E6%94%B9%E9%80%A0%E4%B8%BASpring-Cloud%E5%BA%8F%E5%88%97%E5%8C%96%E9%97%AE%E9%A2%98)
 * [三方软件版本管理策略及冲突解决](https://support.huaweicloud.com/bestpractice-cse/cse_bestpractice_0004.html)
 
+# Spring Cloud Gateway迁移CSE
+Spring Cloud Gateway迁移CSE相对比较简单，本工具未提供自动化能力。一般包括下面的步骤：
+
+* 引入依赖管理
+
+引入Spring Cloud Huawei的依赖管理，如果存在第三方，比如eureka，nacos等，则替换为下面的依赖：
+
+```xml
+ <dependencyManagement>
+    <dependencies>
+      <!-- configure user spring cloud / spring boot versions -->
+      <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-dependencies</artifactId>
+        <version>${spring-boot.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+      <dependency>
+        <groupId>org.springframework.cloud</groupId>
+        <artifactId>spring-cloud-dependencies</artifactId>
+        <version>${spring-cloud.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+      <!-- configure spring cloud huawei version -->
+      <dependency>
+        <groupId>com.huaweicloud</groupId>
+        <artifactId>spring-cloud-huawei-bom</artifactId>
+        <version>${spring-cloud-huawei.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
+```
+
+* 引入依赖
+
+```xml
+<dependency>
+  <groupId>com.huaweicloud</groupId>
+  <artifactId>spring-cloud-starter-huawei-service-engine-gateway</artifactId>
+</dependency>
+```
+
+* 试一试
+
+Spring Cloud Huawei 提供了一个 [Spring Cloud Gateway的例子](https://github.com/huaweicloud/spring-cloud-huawei-samples/tree/master/basic/gateway) ， 启用了CSE治理能力，一般参考这个例子搭建网关即可。
+
+# Zuul迁移CSE
+Zuul迁移CSE相对比较简单，本工具未提供自动化能力。一般包括下面的步骤：
+
+* 引入依赖管理
+
+引入Spring Cloud Huawei的依赖管理，如果存在第三方，比如eureka，nacos等，则替换为下面的依赖：
+
+```xml
+ <dependencyManagement>
+    <dependencies>
+      <!-- configure user spring cloud / spring boot versions -->
+      <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-dependencies</artifactId>
+        <version>${spring-boot.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+      <dependency>
+        <groupId>org.springframework.cloud</groupId>
+        <artifactId>spring-cloud-dependencies</artifactId>
+        <version>${spring-cloud.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+      <!-- configure spring cloud huawei version -->
+      <dependency>
+        <groupId>com.huaweicloud</groupId>
+        <artifactId>spring-cloud-huawei-bom</artifactId>
+        <version>${spring-cloud-huawei.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
+```
+
+* 引入依赖
+
+```xml
+  <dependencies>
+  <dependency>
+    <groupId>org.springframework.cloud</groupId>
+    <artifactId>spring-cloud-starter-netflix-zuul</artifactId>
+    <version>2.2.10.RELEASE</version>
+  </dependency>
+  <dependency>
+    <groupId>com.huaweicloud</groupId>
+    <artifactId>spring-cloud-starter-huawei-service-engine</artifactId>
+  </dependency>
+  <dependency>
+    <groupId>io.github.resilience4j</groupId>
+    <artifactId>resilience4j-reactor</artifactId>
+  </dependency>
+</dependencies>
+```
+
+* 试一试
+
+Spring Cloud Huawei 提供了一个 [Zuul的例子](https://github.com/huaweicloud/spring-cloud-huawei-samples/tree/Hoxton/basic-zuul/zuul) 。
+需要注意，Spring Cloud新版本已经停止支持Zuul，所以只能在Hoxton版本使用Zuul。 建议在技术选型上，后续都选择Spring Cloud Gateway。
+
 # Nacos + Spring Cloud迁移CSE
 将 Nacos 迁移 CSE， 主要解决如下问题：
 
