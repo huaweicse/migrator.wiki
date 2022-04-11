@@ -70,6 +70,26 @@ Spring Cloud GatewayÇ¨ÒÆCSEÏà¶Ô±È½Ï¼òµ¥£¬±¾¹¤¾ßÎ´Ìá¹©×Ô¶¯»¯ÄÜÁ¦¡£Ò»°ã°üÀ¨ÏÂÃæµÄ²
 </dependency>
 ```
 
+* bootstrap.ymlÅäÖÃÎÄ¼şÔö¼ÓCSEĞÅÏ¢
+
+```yaml
+spring:
+  application:
+    # Î¢·şÎñÃû³Æ£¬Ä¬ÈÏÊ¹ÓÃServiceStage×é¼şÃû³Æ£¬½¨ÒéĞŞ¸ÄÎª¹Ì¶¨Öµ£¬ÒòÎªÎ¢·şÎñÃû³Æ»á±»¿Í»§¶ËÊ¹ÓÃ£¬²»ÄÜÇáÒ×±ä»¯¡£
+    name: ${CAS_COMPONENT_NAME}
+  cloud:
+    servicecomb:
+      discovery:
+        # Ó¦ÓÃÃû³Æ£¬Ä¬ÈÏÊ¹ÓÃServiceStage×é¼şÃû³Æ£¬½¨ÒéĞŞ¸Ä¡£¿ÉÒÔÊ¹ÓÃ»·¾³±äÁ¿Öµ£¬Ö»ÓĞÓ¦ÓÃÃû³ÆÏàÍ¬µÄÎ¢·şÎñ²ÅÄÜ¹»Ïà»¥·¢ÏÖ¡£
+        appName: ${CAS_APPLICATION_NAME:default-application}
+        serviceName: ${spring.application.name}
+        address: ${PAAS_CSE_SC_ENDPOINT:http://127.0.0.1:30100}
+        version: 0.0.1
+      config:
+        serverAddr: ${PAAS_CSE_CC_ENDPOINT:http://127.0.0.1:30110}
+        serverType: kie
+```
+
 * ÊÔÒ»ÊÔ
 
 Spring Cloud Huawei Ìá¹©ÁËÒ»¸ö [Spring Cloud GatewayµÄÀı×Ó](https://github.com/huaweicloud/spring-cloud-huawei-samples/tree/master/basic/gateway) £¬ ÆôÓÃÁËCSEÖÎÀíÄÜÁ¦£¬Ò»°ã²Î¿¼Õâ¸öÀı×Ó´î½¨Íø¹Ø¼´¿É¡£
@@ -131,12 +151,32 @@ ZuulÇ¨ÒÆCSEÏà¶Ô±È½Ï¼òµ¥£¬±¾¹¤¾ßÎ´Ìá¹©×Ô¶¯»¯ÄÜÁ¦¡£Ò»°ã°üÀ¨ÏÂÃæµÄ²½Öè£º
 </dependencies>
 ```
 
+* bootstrap.ymlÅäÖÃÎÄ¼şÔö¼ÓCSEĞÅÏ¢
+
+```yaml
+spring:
+  application:
+    # Î¢·şÎñÃû³Æ£¬Ä¬ÈÏÊ¹ÓÃServiceStage×é¼şÃû³Æ£¬½¨ÒéĞŞ¸ÄÎª¹Ì¶¨Öµ£¬ÒòÎªÎ¢·şÎñÃû³Æ»á±»¿Í»§¶ËÊ¹ÓÃ£¬²»ÄÜÇáÒ×±ä»¯¡£
+    name: ${CAS_COMPONENT_NAME}
+  cloud:
+    servicecomb:
+      discovery:
+        # Ó¦ÓÃÃû³Æ£¬Ä¬ÈÏÊ¹ÓÃServiceStage×é¼şÃû³Æ£¬½¨ÒéĞŞ¸Ä¡£¿ÉÒÔÊ¹ÓÃ»·¾³±äÁ¿Öµ£¬Ö»ÓĞÓ¦ÓÃÃû³ÆÏàÍ¬µÄÎ¢·şÎñ²ÅÄÜ¹»Ïà»¥·¢ÏÖ¡£
+        appName: ${CAS_APPLICATION_NAME:default-application}
+        serviceName: ${spring.application.name}
+        address: ${PAAS_CSE_SC_ENDPOINT:http://127.0.0.1:30100}
+        version: 0.0.1
+      config:
+        serverAddr: ${PAAS_CSE_CC_ENDPOINT:http://127.0.0.1:30110}
+        serverType: kie
+```
+
 * ÊÔÒ»ÊÔ
 
 Spring Cloud Huawei Ìá¹©ÁËÒ»¸ö [ZuulµÄÀı×Ó](https://github.com/huaweicloud/spring-cloud-huawei-samples/tree/Hoxton/basic-zuul/zuul) ¡£
 ĞèÒª×¢Òâ£¬Spring CloudĞÂ°æ±¾ÒÑ¾­Í£Ö¹Ö§³ÖZuul£¬ËùÒÔÖ»ÄÜÔÚHoxton°æ±¾Ê¹ÓÃZuul¡£ ½¨ÒéÔÚ¼¼ÊõÑ¡ĞÍÉÏ£¬ºóĞø¶¼Ñ¡ÔñSpring Cloud Gateway¡£
 
-# Nacos + Spring CloudÇ¨ÒÆCSE
+# Nacos+Spring CloudÇ¨ÒÆCSE
 ½« Nacos Ç¨ÒÆ CSE£¬ Ö÷Òª½â¾öÈçÏÂÎÊÌâ£º
 
 * ½«NacosÏà¹ØµÄÒÀÀµÌæ»»ÎªCSEÏà¹ØÒÀÀµ
@@ -145,7 +185,7 @@ Spring Cloud Huawei Ìá¹©ÁËÒ»¸ö [ZuulµÄÀı×Ó](https://github.com/huaweicloud/sprin
 
 Ç°Á½¸öÎÊÌâ¿ÉÒÔÍ¨¹ı¹¤¾ßÍê³É£¬ºóÃæÒ»¸öÎÊÌâÇë²Î¿¼³£¼ûÎÊÌâ´¦Àí¡£±¾ÎÄ²Î¿¼ÁË [Spring Cloud Alibaba + Nacos ÈçºÎÇ¨ÒÆµ½ Spring Cloud Huawei + CSE](https://github.com/huaweicloud/spring-cloud-huawei-samples/issues/10) £¬²¢¶ÔÄÚÈİ×öÁËÒ»Ğ©ÓÅ»¯¡£
 
-## Ê¹ÓÃ migrator Íê³ÉÒ»¼üÊ½¸ÄÔì
+## Ê¹ÓÃmigratorÍê³ÉÒ»¼üÊ½¸ÄÔì
 
 ¶ÔÓÚ¶àÊıÏîÄ¿£¬¿ÉÒÔÍ¨¹ımigratorÒ»¼üÊ½Íê³É¸ÄÔì¡£ÔÚºóÃæµÄÕÂ½ÚÖĞ£¬»áÏêÏ¸ÃèÊömigratorÊÇÈçºÎ×öµÄ£¬¼´Ê¹¶ÔÓÚÒ»Ğ©ÌØÊâµÄÇé¿ö£¬Ò²¿ÉÒÔÍ¨¹ı¸ømigratorÀ©³ä¹¦ÄÜ£¬¿ìËÙÂú×ãÒ»¼üÊ½¸ÄÔìµÄÒªÇó¡£
 
@@ -172,7 +212,7 @@ java -jar migrator-0.0.1-SNAPSHOT.jar ModifyNacosAction [PROJECT_HOME]
 
 [Srping Cloud Huawei Samples](https://github.com/huaweicloud/spring-cloud-huawei-samples/tree/master/migrate/nacos) Ìá¹©ÁËÒ»¸öNacosµÄÊ¾ÀıÏîÄ¿nacos-springcloud£¬Í¨¹ıÔËĞĞÃüÁî£¬¿ÉÒÔ½«ÏîÄ¿¸ÄÔìÎªCSE + Spring Cloud¡£ ¸ÄÔìÍê³Éºó£¬ÏÂÔØ[±¾µØÎ¢·şÎñÒıÇæ](https://support.huaweicloud.com/devg-cse/cse_devg_0036.html), ±àÒëºÍÔËĞĞ¸ÃÏîÄ¿¡£ Í¨¹ı¶Ô±È¸ÄÔìÇ°ºóµÄ²îÒì£¬¿ÉÒÔÁË½â¹¤¾ßµÄÍêÕûÔËĞĞ¹ı³Ì¡£
 
-## migrator ¸ÄÔì²½ÖèÏêÏ¸ËµÃ÷
+## migrator¸ÄÔì²½ÖèÏêÏ¸ËµÃ÷
 
 ModifyNacosAction°üº¬ÈçÏÂ²Ù×÷£¬·Ö±ğÍê³É²»Í¬µÄ¸ÄÔìÈÎÎñ£º
 
@@ -184,7 +224,7 @@ ModifyNacosPomActionµÄÖ÷Òª¹¦ÄÜÊÇÉ¨ÃèÄ¿Â¼ÏÂÃæµÄËùÓĞPOMÎÄ¼ş£¬½«NacosÏà¹ØÒÀÀµÌæ»»Îª
 
 ModifyNacosAddBootstrapYamlActionµÄÖ÷Òª¹¦ÄÜÊÇÔÚÏîÄ¿µÄ src/main/resources Ä¿Â¼ÏÂÌí¼Ó bootstrap.yml ÎÄ¼ş¡£ »áÔÚ¸ùÄ¿Â¼£¬ÒÔ¼°¸ùÄ¿Â¼µÄµÚÒ»¼¶×ÓÄ¿Â¼²éÕÒ src/main/resources Ä¿Â¼¡£
 
-## <a id="FAQ_NACOS">Nacos + Spring CloudÇ¨ÒÆCSE³£¼ûÎÊÌâ</a>
+## <a id="FAQ_NACOS">Nacos+Spring CloudÇ¨ÒÆCSE³£¼ûÎÊÌâ</a>
 
 ### ×¢²á·¢ÏÖ£ºÓ¦ÓÃ¸ôÀëºÍ»·¾³¸ôÀë
 Spring Cloud AlibabaµÄNacosÓĞnamespaceµÈ¸ÅÄîÖ§³ÖÂß¼­¸ôÀë£¬ CSEÒ²Ö§³ÖÓ¦ÓÃ¸ôÀëºÍ»·¾³¸ôÀë£¬²»Í¬µÄÓ¦ÓÃºÍ»·¾³ÊÇÎŞ·¨Ïà»¥·¢ÏÖµÄ£¬ÅäÖÃÒ²Ö§³Ö²»Í¬µÄÏÂ·¢Î¬¶È¡£ÅäÖÃÏî£º
@@ -260,7 +300,7 @@ servicecomb:
 
 Á÷¿Ø¹æÔòÒ²¿ÉÒÔÍ³Ò»·Åµ½ÅäÖÃÎÄ¼ş£¬Í¨¹ıÅäÖÃÖĞĞÄÏÂ·¢£¬ Ò²¿ÉÒÔÍ¨¹ıCSE·şÎñÖÎÀí¹¦ÄÜ½øĞĞ½»»¥Ê½´´½¨¡£
 
-# Eureka + Spring Cloud Ç¨ÒÆ CSE
+# Eureka+Spring CloudÇ¨ÒÆCSE
 ½« Eureka Ç¨ÒÆ CSE£¬ Ö÷Òª½â¾öÈçÏÂÎÊÌâ£º
 
 * ½«EurekaÏà¹ØµÄÒÀÀµÌæ»»ÎªCSEÏà¹ØÒÀÀµ
@@ -269,7 +309,7 @@ servicecomb:
 
 Ç°Á½¸öÎÊÌâ¿ÉÒÔÍ¨¹ı¹¤¾ßÍê³É£¬ºóÃæÒ»¸öÎÊÌâÇë²Î¿¼³£¼ûÎÊÌâ´¦Àí¡£Eureka Ç¨ÒÆ CSE ºÍ Nacos Ç¨ÒÆ CSE·Ç³£ÀàËÆ£¬Ïà¹ØÔ­ÀíÃèÊöºÍ³£¼ûÎÊÌâ£¬¿ÉÒÔ²Î¿¼ Nacos + Spring Cloud Ç¨ÒÆ CSE + Spring Cloud¡£ 
 
-## Ê¹ÓÃ migrator Íê³ÉÒ»¼üÊ½¸ÄÔì
+## Ê¹ÓÃmigratorÍê³ÉÒ»¼üÊ½¸ÄÔì
 
 ¶ÔÓÚ¶àÊıÏîÄ¿£¬¿ÉÒÔÍ¨¹ımigratorÒ»¼üÊ½Íê³É¸ÄÔì¡£ÔÚºóÃæµÄÕÂ½ÚÖĞ£¬»áÏêÏ¸ÃèÊömigratorÊÇÈçºÎ×öµÄ£¬¼´Ê¹¶ÔÓÚÒ»Ğ©ÌØÊâµÄÇé¿ö£¬Ò²¿ÉÒÔÍ¨¹ı¸ømigratorÀ©³ä¹¦ÄÜ£¬¿ìËÙÂú×ãÒ»¼üÊ½¸ÄÔìµÄÒªÇó¡£
 
@@ -296,7 +336,7 @@ java -jar migrator-0.0.1-SNAPSHOT.jar ModifyEurekaAction [PROJECT_HOME]
 
 [Srping Cloud Huawei Samples](https://github.com/huaweicloud/spring-cloud-huawei-samples/tree/master/migrate/eureka) Ìá¹©ÁËÒ»¸öEurekaµÄÊ¾ÀıÏîÄ¿eureka-springcloud£¬Í¨¹ıÔËĞĞÃüÁî£¬¿ÉÒÔ½«ÏîÄ¿¸ÄÔìÎªCSE + Spring Cloud¡£ ¸ÄÔìÍê³Éºó£¬ÏÂÔØ[±¾µØÎ¢·şÎñÒıÇæ](https://support.huaweicloud.com/devg-cse/cse_devg_0036.html), ±àÒëºÍÔËĞĞ¸ÃÏîÄ¿¡£ Í¨¹ı¶Ô±È¸ÄÔìÇ°ºóµÄ²îÒì£¬¿ÉÒÔÁË½â¹¤¾ßµÄÍêÕûÔËĞĞ¹ı³Ì¡£
 
-## migrator ¸ÄÔì²½ÖèÏêÏ¸ËµÃ÷
+## migrator¸ÄÔì²½ÖèÏêÏ¸ËµÃ÷
 
 ModifyEurekaAction°üº¬ÈçÏÂ²Ù×÷£¬·Ö±ğÍê³É²»Í¬µÄ¸ÄÔìÈÎÎñ£º
 
@@ -312,11 +352,11 @@ ModifyEurekaAddBootstrapYamlActionµÄÖ÷Òª¹¦ÄÜÊÇÔÚÏîÄ¿µÄ src/main/resources Ä¿Â¼ÏÂ
 
 ModifyEurekaMainClassActionµÄÖ÷Òª¹¦ÄÜÊÇÉ¨ÃèÄ¿Â¼ÏÂÃæµÄËùÓĞJAVAÎÄ¼ş£¬Ê¶±ğÎÄ¼şÊÇ·ñ°üº¬mainº¯Êı£¬²¢½« @EnableEurekaServer »òÕß @EnableEurekaClient ¸ÄÎª @EnableDiscoveryClient¡£
 
-## <a id="FAQ_EUREKA">Eureka + Spring Cloud Ç¨ÒÆCSE³£¼ûÎÊÌâ</a>
+## <a id="FAQ_EUREKA">Eureka+Spring CloudÇ¨ÒÆCSE³£¼ûÎÊÌâ</a>
 
 Eureka Ç¨ÒÆºÍ Nacos Ç¨ÒÆ·Ç³£ÀàËÆ£¬ Çë²Î¿¼[Nacos + Spring Cloud Ç¨ÒÆ CSE + Spring Cluod ³£¼ûÎÊÌâ](#FAQ_NACOS) ¡£
 
-# HSF Ç¨ÒÆ Spring Cloud
+# HSFÇ¨ÒÆSpring Cloud
 ½« HSF Ç¨ÒÆ Spring Cloud£¬ Ö÷ÒªĞèÒª½â¾öÈçÏÂ¼¸¸öÎÊÌâ£º
 
 * ½« RPC ½Ó¿Ú¶¨ÒåĞŞ¸ÄÎª REST ½Ó¿Ú¶¨Òå£»
@@ -326,7 +366,7 @@ Eureka Ç¨ÒÆºÍ Nacos Ç¨ÒÆ·Ç³£ÀàËÆ£¬ Çë²Î¿¼[Nacos + Spring Cloud Ç¨ÒÆ CSE + Spring
 
 ÏêÏ¸¿ÉÒÔ²Î¿¼[HSFÇ¨ÒÆSpring Cloud·½°¸·ÖÎöºÍ×î¼ÑÊµ¼ù](https://bbs.huaweicloud.com/blogs/298218)¡£
 
-## Ê¹ÓÃ migrator Íê³ÉÒ»¼üÊ½¸ÄÔì
+## Ê¹ÓÃmigratorÍê³ÉÒ»¼üÊ½¸ÄÔì
 ¶ÔÓÚ¶àÊıÏîÄ¿£¬¿ÉÒÔÍ¨¹ımigratorÒ»¼üÊ½Íê³É¸ÄÔì¡£ÔÚºóÃæµÄÕÂ½ÚÖĞ£¬»áÏêÏ¸ÃèÊömigratorÊÇÈçºÎ×öµÄ£¬¼´Ê¹¶ÔÓÚÒ»Ğ©ÌØÊâµÄÇé¿ö£¬Ò²¿ÉÒÔÍ¨¹ı¸ømigratorÀ©³ä¹¦ÄÜ£¬¿ìËÙÂú×ãÒ»¼üÊ½¸ÄÔìµÄÒªÇó¡£
 
 Ê¹ÓÃmigratorÍê³É¸ÄÔì£¬Ê×ÏÈĞèÒªÏÂÔØ±¾ÏîÄ¿´úÂë£¬Ö´ĞĞ
@@ -352,7 +392,7 @@ java -jar migrator-0.0.1-SNAPSHOT.jar ModifyHSFAction [PROJECT_HOME]
 
 [Srping Cloud Huawei Samples](https://github.com/huaweicloud/spring-cloud-huawei-samples/tree/master/migrate/hsf)Ìá¹©ÁËÒ»¸öHSFµÄÊ¾ÀıÏîÄ¿hsf-pandora-boot£¬Í¨¹ıÔËĞĞÃüÁî£¬¿ÉÒÔ½«ÏîÄ¿¸ÄÔìÎªSpring Cloud¡£ ¸ÄÔìÍê³Éºó£¬ÏÂÔØ[±¾µØÎ¢·şÎñÒıÇæ](https://support.huaweicloud.com/devg-cse/cse_devg_0036.html), ±àÒëºÍÔËĞĞ¸ÃÏîÄ¿¡£ Í¨¹ı¶Ô±È¸ÄÔìÇ°ºóµÄ²îÒì£¬¿ÉÒÔÁË½â¹¤¾ßµÄÍêÕûÔËĞĞ¹ı³Ì¡£
 
-## migrator ¸ÄÔì²½ÖèÏêÏ¸ËµÃ÷
+## migrator¸ÄÔì²½ÖèÏêÏ¸ËµÃ÷
 
 ModifyHSFAction°üº¬ÈçÏÂ²Ù×÷£¬·Ö±ğÍê³É²»Í¬µÄ¸ÄÔìÈÎÎñ£º
 
@@ -380,7 +420,7 @@ ModifyHSFMainClassActionµÄÖ÷Òª¹¦ÄÜÊÇÉ¨ÃèÄ¿Â¼ÏÂÃæµÄËùÓĞJAVAÎÄ¼ş£¬Ê¶±ğÎÄ¼şÊÇ·ñ°üº¬
 
 ModifyHSFPomActionµÄÖ÷Òª¹¦ÄÜÊÇÉ¨ÃèÄ¿Â¼ÏÂÃæµÄËùÓĞPOMÎÄ¼ş£¬É¾³ıHSFÏà¹ØµÄÒÀÀµ¡¢²å¼ş£¬Ôö¼ÓSpring CloudÏà¹ØµÄÒÀÀµ¡¢²å¼ş¡£
 
-## <a id="FAQ_HSF">HSF Ç¨ÒÆ Spring Cluod ³£¼ûÎÊÌâ</a>
+## <a id="FAQ_HSF">HSFÇ¨ÒÆSpring Cluod³£¼ûÎÊÌâ</a>
 
 ### ×¢²á·¢ÏÖ
 
@@ -442,7 +482,7 @@ HSFÓÉÓÚºÜ¾ÃÃ»ÓĞ¸üĞÂ£¬ÒÀÀµÁËºÜ¶àÀÏµÄÈı·½¼ş£¬Èç¹ûÊ¹ÓÃ±È½ÏĞÂµÄSpring Cloud°æ±¾£¬»á¸
 ÕâĞ©ÎÊÌâ¶¼Í¨¹ıÉı¼¶µ½ĞÂ°æ±¾£¬°´ÕÕĞÂ°æ±¾µÄÒªÇó½øĞĞÊÊÅä¼´¿É½â¾ö
 
 
-# Dubbo Ç¨ÒÆ Spring Cloud
+# DubboÇ¨ÒÆSpring Cloud
 ½« Dubbo Ç¨ÒÆ Spring Cloud£¬ Ö÷ÒªĞèÒª½â¾öÈçÏÂ¼¸¸öÎÊÌâ£º
 
 * ½« RPC ½Ó¿Ú¶¨ÒåĞŞ¸ÄÎª REST ½Ó¿Ú¶¨Òå£»
@@ -452,7 +492,7 @@ HSFÓÉÓÚºÜ¾ÃÃ»ÓĞ¸üĞÂ£¬ÒÀÀµÁËºÜ¶àÀÏµÄÈı·½¼ş£¬Èç¹ûÊ¹ÓÃ±È½ÏĞÂµÄSpring Cloud°æ±¾£¬»á¸
 
 DubboÇ¨ÒÆSpring CloudºÍHSFÇ¨ÒÆSpring Cloud·Ç³£ÀàËÆ£¬ ÏêÏ¸¿ÉÒÔ²Î¿¼[HSFÇ¨ÒÆSpring Cloud·½°¸·ÖÎöºÍ×î¼ÑÊµ¼ù](https://bbs.huaweicloud.com/blogs/298218)¡£
 
-## Ê¹ÓÃ migrator Íê³ÉÒ»¼üÊ½¸ÄÔì
+## Ê¹ÓÃmigratorÍê³ÉÒ»¼üÊ½¸ÄÔì
 ¶ÔÓÚ¶àÊıÏîÄ¿£¬¿ÉÒÔÍ¨¹ımigratorÒ»¼üÊ½Íê³É¸ÄÔì¡£ÔÚºóÃæµÄÕÂ½ÚÖĞ£¬»áÏêÏ¸ÃèÊömigratorÊÇÈçºÎ×öµÄ£¬¼´Ê¹¶ÔÓÚÒ»Ğ©ÌØÊâµÄÇé¿ö£¬Ò²¿ÉÒÔÍ¨¹ı¸ømigratorÀ©³ä¹¦ÄÜ£¬¿ìËÙÂú×ãÒ»¼üÊ½¸ÄÔìµÄÒªÇó¡£
 
 Ê¹ÓÃmigratorÍê³É¸ÄÔì£¬Ê×ÏÈĞèÒªÏÂÔØ±¾ÏîÄ¿´úÂë£¬Ö´ĞĞ
@@ -478,7 +518,7 @@ java -jar migrator-0.0.1-SNAPSHOT.jar ModifyDubboFAction [PROJECT_HOME]
 
 [Srping Cloud Huawei Samples](https://github.com/huaweicloud/spring-cloud-huawei-samples/tree/master/migrate/dubbo)Ìá¹©ÁËÒ»¸öDubboµÄÊ¾ÀıÏîÄ¿dubbo-demo£¬Í¨¹ıÔËĞĞÃüÁî£¬¿ÉÒÔ½«ÏîÄ¿¸ÄÔìÎªSpring Cloud¡£ ¸ÄÔìÍê³Éºó£¬ÏÂÔØ[±¾µØÎ¢·şÎñÒıÇæ](https://support.huaweicloud.com/devg-cse/cse_devg_0036.html), ±àÒëºÍÔËĞĞ¸ÃÏîÄ¿¡£ Í¨¹ı¶Ô±È¸ÄÔìÇ°ºóµÄ²îÒì£¬¿ÉÒÔÁË½â¹¤¾ßµÄÍêÕûÔËĞĞ¹ı³Ì¡£
 
-## migrator ¸ÄÔì²½ÖèÏêÏ¸ËµÃ÷
+## migrator¸ÄÔì²½ÖèÏêÏ¸ËµÃ÷
 
 ModifyDubboAction°üº¬ÈçÏÂ²Ù×÷£¬·Ö±ğÍê³É²»Í¬µÄ¸ÄÔìÈÎÎñ£º
 
@@ -507,7 +547,7 @@ ModifyDubboMainClassActionµÄÖ÷Òª¹¦ÄÜÊÇÉ¨ÃèÄ¿Â¼ÏÂÃæµÄËùÓĞJAVAÎÄ¼ş£¬Ê¶±ğÎÄ¼şÊÇ·ñ°ü
 
 ModifyDubboPomActionµÄÖ÷Òª¹¦ÄÜÊÇÉ¨ÃèÄ¿Â¼ÏÂÃæµÄËùÓĞPOMÎÄ¼ş£¬É¾³ıDubboÏà¹ØµÄÒÀÀµ¡¢²å¼ş£¬Ôö¼ÓSpring CloudÏà¹ØµÄÒÀÀµ¡¢²å¼ş¡£
 
-## Dubbo Ç¨ÒÆ Spring Cloud ³£¼ûÎÊÌâ
+## DubboÇ¨ÒÆSpring Cloud³£¼ûÎÊÌâ
 DubboÇ¨ÒÆµ½Spring CloudµÄ³£¼ûÎÊÌâºÍHSFºÜÀàËÆ£¬¿ÉÒÔ²Î¿¼ [HSF Ç¨ÒÆ Spring Cloud ³£¼ûÎÊÌâ](#FAQ_HSF)
 
 # ÎªmigratorÏîÄ¿¹±Ï×´úÂë
