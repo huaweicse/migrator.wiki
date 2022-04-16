@@ -24,4 +24,4 @@
 * [应用系统迁移华为云评估](https://bbs.huaweicloud.com/blogs/100797) 
 * [多云架构落地设计和实施方案](https://bbs.huaweicloud.com/blogs/126937)
 * [HSF Dubbo RPC改造为Spring Cloud序列化问题](https://github.com/huaweicloud/spring-cloud-huawei/wiki/HSF-Dubbo-RPC%E6%94%B9%E9%80%A0%E4%B8%BASpring-Cloud%E5%BA%8F%E5%88%97%E5%8C%96%E9%97%AE%E9%A2%98)
-* [三方软件版本管理策略及冲突解决](https://support.huaweicloud.com/bestpractice-cse/cse_bestpractice_0004.html)
+

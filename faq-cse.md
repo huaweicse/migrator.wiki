@@ -1,6 +1,9 @@
 # CSE注册发现和配置管理常见问题
 
 ## 注册发现：应用隔离和环境隔离
+
+* 逻辑隔离和发现
+
 Spring Cloud Alibaba的Nacos有namespace等概念支持逻辑隔离， CSE也支持应用隔离和环境隔离，不同的应用和环境是无法相互发现的，配置也支持不同的下发维度。配置项：
 
 ```
@@ -17,6 +20,30 @@ spring:
         # 应用名称。应用名称相同的微服务可以相互调用。 否则不能发现调用。 配置也可以定义应用生效，或者全局生效。
         appName: basic-application
         serviceName: ${spring.application.name}
+```
+
+* CSE对于接口个数的限制
+
+微服务注册失败，提示请求体太大。报错如下：
+
+```text
+2021-10-21 10:49:39,524 ERROR ServiceCenterRegistration:145 -register microservice failed, and will try again.
+org.apache.servicecomb.service.center.client.exception.OperationException: register service fails, statusCode = 400; message = Bad Request; content = {"errorCode":"400001","errorMessage":"Invalid parameter(s)","detail":"http: request body too large"}
+```
+
+报错原因swagger大小超限，解决方案为暂时不启用swagger。可以通过排除swagger依赖解决如下内容：
+
+```xml
+    <dependency>
+      <groupId>com.huaweicloud</groupId>
+      <artifactId>spring-cloud-starter-huawei-service-engine</artifactId>
+      <exclusions>
+        <exclusion>
+          <groupId>com.huaweicloud</groupId>
+          <artifactId>spring-cloud-starter-huawei-swagger</artifactId>
+        </exclusion>
+      </exclusions>
+    </dependency>
 ```
 
 ##  配置管理：yaml配置文件迁移
