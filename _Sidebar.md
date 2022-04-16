@@ -1,5 +1,5 @@
 * [微服务开发框架迁移概述](Home)
-* [Spring Cloud Gateway迁移CSE](spring-cloud-gateway-2-cse.md)
+* [Spring Cloud Gateway迁移CSE](spring-cloud-gateway-2-cse)
 * [Zuul迁移CSE](zuul-2-cse.md)
 * [Nacos+Spring Cloud迁移CSE](nacos-spring-cloud-2-cse.md)
   * 使用migrator完成一键式改造
