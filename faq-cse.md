@@ -69,6 +69,25 @@ spring:
 如果配置文件的配置项使用了占位符，并且占位符的值需要从配置中心获取, 那么这个配置项不能放到bootstrap.yaml文件, 需要放到应用配置文件，比如 application.yaml，
 否则会报无法解析占位符的异常。
 
+* List对象配置绑定
+
+有些业务使用了List对象配置绑定，例如：
+
+```java
+@ConfigurationProperties("example.complex")
+  public class ComplexConfigurationProperties {
+  private List<String> stringList;
+  private List<Model> modelList;
+  // ... ...
+}
+```
+
+对于List对象，Spring Cloud默认都只会从一个PropertySource查询相关的配置项，
+如果其中一个PropertySource存在配置项的部分值，那么不会再查询其他值。
+因此，在使用List对象绑定的时候，和这些List属性相关的配置，都必须全部放到配置中心，
+不支持部分元素在配置文件，部分元素在配置中心的场景。可以将这个约束理解为“List配置的原子性”，
+即一个配置项（代码例子中的stringList或者modelList）不能被分割在不同的配置文件，保证配置项的原子性。
+
 ## 服务治理：网关流控迁移
 
 Spring Cloud Alibaba集成Sentinel以后， 可以通过实现一个 GlobalFilter， 集成sentinel的功能。 Spring Cloud Huawei也可以使用[基于动态配置的流量特征治理](https://github.com/huaweicloud/spring-cloud-huawei/wiki/%E5%9F%BA%E4%BA%8E%E5%8A%A8%E6%80%81%E9%85%8D%E7%BD%AE%E7%9A%84%E6%B5%81%E9%87%8F%E7%89%B9%E5%BE%81%E6%B2%BB%E7%90%86) 。 基本开发流程非常简单，只需要在路由Filter中使用该功能即可
