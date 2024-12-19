@@ -21,7 +21,7 @@ mvn clean install
 ```shell
 # 进入target目录或者将 migrator-0.0.1-SNAPSHOT.jar 以及 templates 目录拷贝到另外的目录
 cd D:\migrator\target 
-java -jar migrator-0.0.1-SNAPSHOT.jar ModifyDubboFAction [PROJECT_HOME]
+java -jar migrator-0.0.1-SNAPSHOT.jar ModifyDubboAction [PROJECT_HOME]
 ```
 
 其中PROJECT_HOME是需要改造的项目根目录。程序运行完可以完成一键式修改，一些无法处理的情况，会打印日志，这些情况需要手工处理。比如：
